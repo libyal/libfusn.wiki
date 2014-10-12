@@ -14,12 +14,12 @@ Or directly packaged with different package managers:
 ## Source package
 To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiSWkkwX1JxSXVWTFU//) page and download the file named:
 ```
-libfusn-alpha-<version>.tar.gz
+libfusn-experimental-<version>.tar.gz
 ```
 
 To extract the source package run:
 ```
-tar xfv libfusn-alpha-<version>.tar.gz
+tar xfv libfusn-experimental-<version>.tar.gz
 ```
 
 This will create the source directory:
@@ -28,6 +28,10 @@ libfusn-<version>
 ```
 
 ## Git
+**Note that the git repository holds the development version of the source code.**
+
+**If you are not developing it is recommended that you download a source package instead.**
+
 To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize, libtoolize and pkg-config.
 
 To download and prepare the source for building run:
@@ -38,7 +42,7 @@ cd libfusn/
 ./autogen.sh
 ```
 
-**Note that the source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".**
+The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
 
 ### Mac OS X
 On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
@@ -111,7 +115,9 @@ libfusn/.libs/cygfusn-0.dll
 
 ### Using the DLL
 Make sure you use define LIBFUSN_DLL_IMPORT before including <libfusn.h>.
-* **TODO describe dependencies**
+
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* cygwin1.dll
 
 ## Mac OS X
 ### Universal binary
@@ -248,7 +254,7 @@ mount C:\\MinGW /mingw
 
 To build use:
 ```
-tar xfv libfusn-alpha-<version>.tar.gz
+tar xfv libfusn-experimental-<version>.tar.gz
 cd libfusn-<version>/
 CPPFLAGS=-DWINVER=0x0501 ./configure --prefix=/mingw
 make
@@ -257,7 +263,8 @@ make
 ## Using the DLL
 Make sure you use define LIBFUSN_DLL_IMPORT before including <libfusn.h>.
 
-* **TODO describe dependencies**
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* libgcc_s_dw2-1.dll (or equivalent)
 
 ## Troubleshooting
 While running make I get an error similar to the following:
@@ -333,7 +340,8 @@ msbuild msvscpp\libfusn.sln /p:Configuration=Release;Platform=Win32
 ## Using the DLL
 Make sure you use define LIBFUSN_DLL_IMPORT before including <libfusn.h>.
 
-On other systems than the build system you'll also need to install the Visual Studio Redistributable package for the DLL to run.
+To be able to use the DLL on other systems than the build system you'll also need to provide:
+* the Microsoft Visual C++ Run-Time DLL (part of the Visual C++ Redistributable package)
 
 ## 64-bit with Microsoft Visual Studio express
 To build a 64-bit version of libfusn with Microsoft Visual Studio
@@ -410,7 +418,7 @@ yum install rpm-build []
 
 To build:
 ```
-mv libfusn-alpha-<version>.tar.gz libfusn-<version>.tar.gz
+mv libfusn-experimental-<version>.tar.gz libfusn-<version>.tar.gz
 rpmbuild -ta libfusn-<version>.tar.gz
 ```
 
